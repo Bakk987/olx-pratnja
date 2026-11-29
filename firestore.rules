@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Svaki korisnik vidi i mijenja samo svoje podatke.
+    match /users/{uid} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+
+      match /searches/{id} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      match /tracked/{id} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      // Obavijesti kreira samo server (Admin SDK); korisnik ih čita, označava pročitanim i briše.
+      match /notifications/{id} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      }
+    }
+  }
+}

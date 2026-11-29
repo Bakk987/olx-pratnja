@@ -1,0 +1,16 @@
+{
+  "name": "olx-pracenje-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "check-once": "node --env-file-if-exists=.env src/check-once.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "firebase-admin": "^14.5.1",
+    "nodemailer": "^7.0.0"
+  }
+}
